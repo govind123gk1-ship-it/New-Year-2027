@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle,#25105a,#080018 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+.container{
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:25px;
+}
+h1{
+ color:#ffd700;
+ font-size:clamp(35px,8vw,65px);
+ text-shadow:0 0 15px orange,0 0 35px red;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ to{ text-shadow:0 0 25px gold,0 0 50px orange}
+}
+.year{
+ font-size:clamp(65px,15vw,110px);
+ font-weight:bold;
+ color:#fff;
+ text-shadow:0 0 25px #ff00dd,0 0 50px #ff00dd;
+}
+p{font-size:19px;line-height:1.7}
+input{
+ padding:14px;
+ width:min(280px,90%);
+ border:2px solid gold;
+ border-radius:30px;
+ text-align:center;
+ font-size:17px;
+ outline:none;
+}
+button{
+ padding:13px 25px;
+ margin:12px 5px;
+ border:0;
+ border-radius:30px;
+ background:linear-gradient(45deg,#ff9800,#ff0055);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+#message{
+ color:#ffe99a;
+ font-size:22px;
+ font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+ <h1>🎉 Happy New Year 🎉</h1>
+ <div class="year">2027</div>
+
+ <p>नई उम्मीदें, नई खुशियाँ,<br>
+ आपके जीवन में सफलता और खुशहाली लाएँ!</p>
+
+ <input id="name" placeholder="अपना नाम लिखें">
+
+ <div>
+  <button onclick="wish()">अपनी शुभकामना देखें</button>
+ </div>
+
+ <div id="message"></div>
+
+ <button onclick="share()">WhatsApp पर Share करें</button>
+
+ <p>✨ आपका 2027 मंगलमय हो ✨</p>
+</div>
+
+<script>
+// नाम से शुभकामना
+function wish(){
+ let n=document.getElementById("name").value.trim();
+ if(!n)n="मेरे प्यारे दोस्त";
+ document.getElementById("message").innerText=
+ "🎊 "+n+" की तरफ से आपको Happy New Year 2027! ❤️";
+}
+
+// WhatsApp Share
+function share(){
+ let n=document.getElementById("name").value.trim();
+ let url=location.origin+location.pathname;
+ let msg="🎉 Happy New Year 2027! 🎉\n"+url;
+ if(n)msg="🎊 "+n+" की तरफ से Happy New Year 2027!\n"+url;
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+// Fireworks animation
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function burst(){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height*.65;
+ let color=`hsl(${Math.random()*360},100%,60%)`;
+
+ for(let i=0;i<55;i++){
+  let a=Math.PI*2*i/55;
+  let speed=Math.random()*3+1;
+  particles.push({
+   x,y,
+   vx:Math.cos(a)*speed,
+   vy:Math.sin(a)*speed,
+   life:70,
+   color
+  });
+ }
+}
+
+function animate(){
+ ctx.fillStyle="rgba(8,0,24,0.18)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=0.025;
+  p.life--;
+
+  ctx.globalAlpha=Math.max(0,p.life/70);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+
+  if(p.life<=0)particles.splice(i,1);
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+setInterval(burst,650);
+animate();
+</script>
+</body>
+</html>
