@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Welcome 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#36004f,#080014);
+ color:white;font-family:Arial;text-align:center;
+ overflow:hidden;
+}
+.card{
+ position:relative;z-index:2;width:90%;max-width:430px;
+ padding:35px 20px;border:2px solid gold;
+ border-radius:25px;background:#ffffff10;
+ box-shadow:0 0 35px #ffbf00;
+}
+h1{color:#ffd700;text-shadow:0 0 20px orange}
+p{line-height:1.7}
+button{
+ padding:15px 24px;border:0;border-radius:30px;
+ background:linear-gradient(90deg,#fff0a0,#ff9900);
+ color:#390047;font-weight:bold;font-size:17px;
+ cursor:pointer;margin-top:15px;
+}
+.hidden{display:none}
+.year{font-size:75px;color:#ffd700;font-weight:bold}
+#message{font-size:19px;color:#ffe6a0}
+canvas{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="fire"></canvas>
+
+<div class="card">
+ <div id="welcome">
+  <h1>🌹 आपका स्वागत है 🌹</h1>
+  <p> बीते साल की यादों को दिल में सजाए रखना, नए साल में खुशियों के दीप जलाए रखना।🌸🌸</p>
+  <p>हर दिन आपका खुशियों से भरा रहे।, चेहरे पर हमेशा मुस्कान बनाए रखना। ❤️❤️</p>
+  <button onclick="enter()">✨ स्वागत स्वीकार करें ✨</button>
+ </div>
+
+ <div id="intro" class="hidden">
+  <h1>🎊 स्वागत है आपका! 🎊</h1>
+  <p id="message">
+   आपकी मौजूदगी हमारे लिए खास है।<br>
+   मुस्कुराते रहिए और खुशियाँ बाँटते रहिए।
+  </p>
+  <button onclick="celebrate()">🎁 सरप्राइज खोलें</button>
+ </div>
+
+ <div id="final" class="hidden">
+  <h1>🎉 HAPPY NEW YEAR 🎉</h1>
+  <div class="year">2027</div>
+  <h2>✨ नया साल मुबारक हो ✨</h2>
+  <p>आपके जीवन में खुशियाँ, प्यार और सफलता हमेशा बनी रहे। ❤️</p>
+  <h3>HAPPY NEW YEAR  
+      ASHISH की तरफ़ से</h3>
+ </div>
+</div>
+
+<audio id="music" loop>
+ <source src="welcome.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function enter(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("intro").classList.remove("hidden");
+ document.getElementById("music").play().catch(()=>{});
+ fireworks();
+}
+function celebrate(){
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("final").classList.remove("hidden");
+ fireworks();
+}
+const c=document.getElementById("fire");
+const ctx=c.getContext("2d");
+let particles=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();window.addEventListener("resize",resize);
+function fireworks(){
+ for(let j=0;j<4;j++){
+  let x=Math.random()*c.width;
+  let y=Math.random()*c.height*.6;
+  for(let i=0;i<70;i++){
+   let a=Math.random()*Math.PI*2;
+   let s=Math.random()*5+1;
+   particles.push({x,y,vx:Math.cos(a)*s,
+    vy:Math.sin(a)*s,life:90});
+  }
+ }
+}
+function animate(){
+ ctx.clearRect(0,0,c.width,c.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+  ctx.fillStyle=`rgba(255,205,70,${p.life/90})`;
+  ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill();
+  if(p.life<=0)particles.splice(i,1);
+ });
+ requestAnimationFrame(animate);
+}
+setInterval(fireworks,1800);
+animate();
+</script>
+</body>
+</html>
